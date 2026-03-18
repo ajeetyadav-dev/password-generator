@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Generator</title>
+    <style>
+      body {
+        font-family: Arial;
+        background: linear-gradient(120deg, #6a11cb, #2575fc);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+      .container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        width: 300px;
+        text-align: center;
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        font-size: 16px;
+      }
+      .options {
+        text-align: left;
+        padding: 10px;
+        margin-top: 10px;
+        border: none;
+        background: #2575fc;
+        font-size: 16px;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+      button {
+        margin-top: 20px;
+        width: 100%;
+        padding: 10px;
+        background: #2575fc;
+        color: aliceblue;
+        border: none;
+        cursor: pointer;
+        border-radius:5px;
+      }
+      button:hover {
+        background: #1a5ed8;
+        color: aliceblue;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Password Generator</h2>
+      <input type="text" id="password" placeholder="Your Password" readonly />
+
+      <div class="options">
+        <label> <input type="checkbox" id="uppercase" />Uppercase </label>
+
+        <label> <input type="checkbox" id="lowercase" />Lowercase </label>
+        <label> <input type="checkbox" id="numbers" />Numbers </label>
+
+        <label> <input type="checkbox" id="symbols" />Symbols </label>
+      </div>
+
+      <button onclick="generatePassword()">Generate Password</button>
+
+      <button onclick="copyPassword()">Copy Password</button>
+    </div>
+    <script>
+                   var upper="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            var lower="abcdefghijklmnopqrstuvwxyz"
+            var number="0123456789"
+            var symbol="!@#$%^&*()_+[]{<>?"
+ function generatePassword(){
+            var allChars=""
+
+            if(document.getElementById("uppercase").checked){
+                allChars+=upper
+            }
+            if(document.getElementById("lowercase").checked){
+                allChars+=lower
+            }
+            if(document.getElementById("numbers").checked){
+                allChars+=number
+            }
+            if(document.getElementById("symbols").checked){
+                allChars+=symbol
+            }
+
+            var password=""
+            for (var  i=0;i<8;i++){
+                var  randomIndex=Math.floor(Math.random()*allChars.length)
+                password+=allChars[randomIndex]
+            }
+            document.getElementById("password").value=password
+        }
+
+        function copypassword(){
+            var pass=document.getElementById("password")
+            pass.select()
+            document.execCommand("copy")
+            alert("password Copied")
+        }
+    </script>
+  </body>
+</html>
